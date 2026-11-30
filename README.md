@@ -5,7 +5,7 @@ A Claude Code agent workspace for an Android phone (Pixel Terminal app / Debian 
 ## What it is
 
 - `CLAUDE.md` — the front file. Claude Code reads it every session: who it is, how it talks, how it works, and the hard lines.
-- `setup.sh` — installs git and Claude Code, and sets up the agent's space at `~/agent`.
+- `setup.sh` — installs git, the coding tools (Python, Node, build tools, ripgrep, GitHub CLI) and Claude Code, and sets up the agent's space at `~/agent` (projects in `~/agent/code`).
 
 ## Requirements
 
@@ -25,6 +25,14 @@ cd ~/agent && claude
 ```
 
 The first time, it shows a sign-in link. Open it, sign in, and come back.
+
+## Code with GitHub (once)
+
+```bash
+gh auth login
+```
+
+Choose GitHub.com, HTTPS, Yes (authenticate Git), Login with a web browser. You sign in yourself; the agent never sees a token. After that it can clone, branch, push and hand you PR text, the same as on a laptop. It never merges or deploys.
 
 ## Update the front file
 
